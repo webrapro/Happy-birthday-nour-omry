@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday ya rooh alpy❤️</title>
+
+<style>
+:root {
+  --pink: #ff6eb4;
+  --purple: #c026d3;
+  --violet: #818cf8;
+  --gold: #ffd700;
+  --dark: #06000f;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: Arial, sans-serif;
+  background: var(--dark);
+  color: white;
+  overflow: hidden;
+  height: 100vh;
+}
+
+/* 🎨 خلفية */
+.bg-gradient {
+  position: fixed; inset: 0; z-index: 0;
+  background: linear-gradient(270deg,#1a0030,#06000f,#0d0025,#1a0040);
+  background-size: 400% 400%;
+  animation: bgShift 14s ease infinite;
+}
+
+@keyframes bgShift {
+  0%,100% {background-position:0% 50%;}
+  50% {background-position:100% 50%;}
+}
+
+/* ⭐ canvas */
+canvas {
+  position: fixed; inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* ❤️ hearts */
+.heart {
+  position: fixed;
+  z-index: 2;
+  animation: floatUp 6s linear forwards;
+  pointer-events: none;
+}
+@keyframes floatUp {
+  to { transform: translateY(-110vh); opacity: 0; }
+}
+
+/* screens */
+.screen {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 20px;
+}
+
+.screen.active { display: flex; }
+
+/* start */
+.s-title {
+  font-size: 2rem;
+  margin-bottom: 20px;
+  color: #ffd6f0;
+}
+
+.btn {
+  padding: 15px 35px;
+  border: none;
+  border-radius: 30px;
+  background: linear-gradient(135deg,var(--pink),var(--purple));
+  color: white;
+  cursor: pointer;
+  font-size: 18px;
+}
+
+/* scene */
+img {
+  width: 280px;
+  border-radius: 20px;
+  box-shadow: 0 0 25px rgba(255,110,180,0.5);
+  transition: 0.6s;
+  opacity: 0;
+  transform: scale(0.8);
+}
+
+img.show {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.msg {
+  margin-top: 15px;
+  font-size: 18px;
+  color: #ffd6f0;
+}
+
+.nav {
+  margin-top: 20px;
+  display: flex;
+  gap: 10px;
+}
+
+/* modal */
+.modal {
+  position: fixed;
+  inset: 0;
+  display: none;
+  justify-content: center;
+  align-items: center;
+  background: rgba(0,0,0,0.7);
+  z-index: 100;
+}
+.modal.show { display: flex; }
+
+.box {
+  background: #1a0030;
+  padding: 25px;
+  border-radius: 20px;
+  text-align: center;
+}
+</style>
+</head>
+
+<body>
+
+<div class="bg-gradient"></div>
+<canvas id="cvs"></canvas>
+
+<audio id="music" src="music0.mp3"></audio>
+
+<!-- START -->
+<div class="screen active" id="start">
+  <div class="s-title">🎁 Ready for Surprise?</div>
+  <button class="btn" onclick="start()">Start ❤️</button>
+</div>
+
+<!-- SCENE -->
+<div class="screen" id="scene">
+  <img id="img">
+  <div class="msg" id="msg"></div>
+
+  <div class="nav">
+    <button class="btn" onclick="back()">⬅️ Back</button>
+    <button class="btn" onclick="next()">Next ➡️</button>
+  </div>
+</div>
+
+<!-- END -->
+<div class="screen" id="end">
+  <h1>💖 Happy Birthday ya kol hayaty</h1>
+  <button class="btn" onclick="openModal()">💌 secret message</button>
+</div>
+
+<!-- MODAL -->
+<div class="modal" id="modal" onclick="closeModal()">
+  <div class="box">
+    <h2>❤️ بحبك</h2>
+    <p>أنتِ أجمل حاجة حصلت في حياتي 💖</p>
+  </div>
+</div>
+
+<script>
+
+/* DATA */
+const photos = [
+"photo1.jpg","photo2.jpg","photo3.jpg",
+"photo4.jpg","photo5.jpg","photo6.jpg","photo7.jpg"
+];
+
+const messages = [
+"كل سنه وانتي معايا ❤️","كل سنه وانتي عمري وكل حياتي 💕","كل سنه وضحكتك دايما مفرحاني 😍",
+"كل سنه وانتي حببيتي وصحبتي وبنتي وكل حياتي 🥺","أنا محظوظ بيكي ❤️","بحبك جدًا 💖","للأبد ❤️"
+];
+
+let i = 0;
+
+/* START */
+function start(){
+  document.getElementById("start").classList.remove("active");
+  document.getElementById("scene").classList.add("active");
+
+  document.getElementById("music").play().catch(()=>{});
+  render();
+  setInterval(createHeart,300);
+}
+
+/* SCENE */
+function render(){
+  let img = document.getElementById("img");
+  let msg = document.getElementById("msg");
+
+  img.classList.remove("show");
+
+  setTimeout(()=>{
+    img.src = photos[i];
+    msg.textContent = messages[i];
+    img.classList.add("show");
+  },200);
+}
+
+function next(){
+  if(i < photos.length-1){
+    i++;
+    render();
+  } else {
+    document.getElementById("scene").classList.remove("active");
+    document.getElementById("end").classList.add("active");
+  }
+}
+
+function back(){
+  if(i > 0){
+    i--;
+    render();
+  }
+}
+
+/* HEARTS */
+function createHeart(){
+  let h = document.createElement("div");
+  h.className = "heart";
+  h.innerHTML = "❤️";
+  h.style.left = Math.random()*100 + "vw";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),6000);
+}
+
+/* MODAL */
+function openModal(){
+  document.getElementById("modal").classList.add("show");
+}
+function closeModal(){
+  document.getElementById("modal").classList.remove("show");
+}
+
+/* ⭐ SMOOTH STAR MOUSE */
+const cvs = document.getElementById("cvs");
+const ctx = cvs.getContext("2d");
+
+let mouse = {x:innerWidth/2,y:innerHeight/2};
+let stars = [];
+
+function resize(){
+  cvs.width = innerWidth;
+  cvs.height = innerHeight;
+}
+resize();
+
+for(let i=0;i<120;i++){
+  stars.push({
+    x:Math.random()*innerWidth,
+    y:Math.random()*innerHeight,
+    vx:0,vy:0,
+    size:Math.random()*1.5+0.5
+  });
+}
+
+document.addEventListener("mousemove",e=>{
+  mouse.x += (e.clientX-mouse.x)*0.15;
+  mouse.y += (e.clientY-mouse.y)*0.15;
+});
+
+function animate(){
+  ctx.clearRect(0,0,cvs.width,cvs.height);
+
+  /* glow */
+  let g = ctx.createRadialGradient(mouse.x,mouse.y,0,mouse.x,mouse.y,150);
+  g.addColorStop(0,"rgba(255,110,180,0.25)");
+  g.addColorStop(1,"transparent");
+  ctx.fillStyle=g;
+  ctx.fillRect(0,0,cvs.width,cvs.height);
+
+  stars.forEach(s=>{
+    let dx=mouse.x-s.x;
+    let dy=mouse.y-s.y;
+
+    s.vx+=dx*0.0005;
+    s.vy+=dy*0.0005;
+
+    s.vx*=0.92;
+    s.vy*=0.92;
+
+    s.x+=s.vx;
+    s.y+=s.vy;
+
+    ctx.beginPath();
+    ctx.arc(s.x,s.y,s.size,0,Math.PI*2);
+    ctx.fillStyle="white";
+    ctx.fill();
+  });
+
+  requestAnimationFrame(animate);
+}
+
+animate();
+window.addEventListener("resize",resize);
+
+</script>
+</body>
+</html>
